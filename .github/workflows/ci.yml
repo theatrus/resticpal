@@ -24,14 +24,14 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Check out source
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Install pinned Rust toolchain
         shell: pwsh
         run: rustup toolchain install 1.97.0 --profile minimal --component clippy,rustfmt
 
       - name: Install pinned .NET SDK
-        uses: actions/setup-dotnet@v6
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
 
@@ -60,13 +60,13 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Check out source
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       # The enrollment flow runs against resticpal-server's current main on
       # purpose: this is the living contract test between the two repos, so
       # drift on either side fails here instead of in a real deployment.
       - name: Check out resticpal-server
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           repository: theatrus/resticpal-server
           path: resticpal-server
@@ -160,14 +160,14 @@ jobs:
         && 'true' || 'false' }}
     steps:
       - name: Check out source
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Install pinned Rust toolchain
         shell: pwsh
         run: rustup toolchain install 1.97.0 --profile minimal
 
       - name: Install pinned .NET SDK
-        uses: actions/setup-dotnet@v6
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
 
@@ -198,7 +198,7 @@ jobs:
       # rather than failing outright.
       - name: Authenticate to Azure (for payload signing)
         if: env.SIGN_WINDOWS == 'true'
-        uses: azure/login@v2
+        uses: azure/login@514eba5804f0f7e4d1ff10eb33856fe14bc5f3f2 # v2.3.2
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
@@ -241,7 +241,7 @@ jobs:
 
       - name: Sign payload binaries
         if: env.SIGN_WINDOWS == 'true'
-        uses: azure/trusted-signing-action@v0
+        uses: azure/trusted-signing-action@1d365fec12862c4aa68fcac418143d73f0cea293 # v0.5.11
         with:
           endpoint: ${{ vars.SIGNING_ENDPOINT }}
           trusted-signing-account-name: ${{ vars.SIGNING_ACCOUNT }}
@@ -258,7 +258,7 @@ jobs:
       # Fresh assertion: packaging sits between this and the login above.
       - name: Authenticate to Azure (for MSI signing)
         if: env.SIGN_WINDOWS == 'true'
-        uses: azure/login@v2
+        uses: azure/login@514eba5804f0f7e4d1ff10eb33856fe14bc5f3f2 # v2.3.2
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
@@ -274,7 +274,7 @@ jobs:
 
       - name: Sign the MSI
         if: env.SIGN_WINDOWS == 'true'
-        uses: azure/trusted-signing-action@v0
+        uses: azure/trusted-signing-action@1d365fec12862c4aa68fcac418143d73f0cea293 # v0.5.11
         with:
           endpoint: ${{ vars.SIGNING_ENDPOINT }}
           trusted-signing-account-name: ${{ vars.SIGNING_ACCOUNT }}
@@ -353,7 +353,7 @@ jobs:
           $lines | Set-Content -LiteralPath (Join-Path $outputRoot 'SHA256SUMS.txt') -Encoding ascii
 
       - name: Upload Windows package
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           # Tag/manual artifacts are signed when the repository signing
           # variables are present; ordinary CI and forks are unsigned, hence
