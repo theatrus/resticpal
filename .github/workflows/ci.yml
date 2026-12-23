@@ -145,7 +145,14 @@ jobs:
     # that environment or the OIDC token will not match and azure/login fails.
     # Classic federated credentials require an exact subject match, which is
     # why this binds to an environment rather than a ref.
-    environment: release
+    #
+    # Only a tag or manual run signs, so only those use the environment. Other
+    # builds stay out of it, so it can require approval without holding up or
+    # failing pull requests. Keep this condition the same as SIGN_WINDOWS.
+    environment: >-
+      ${{ ((github.event_name == 'push' && github.ref_type == 'tag')
+      || github.event_name == 'workflow_dispatch')
+      && 'release' || '' }}
     env:
       # Ordinary main and pull-request builds validate the complete unsigned
       # package without consuming Trusted Signing quota. Authenticode signing
